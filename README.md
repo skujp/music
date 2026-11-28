@@ -1,4 +1,4 @@
-bass.js (<!--version-->v14.2.0<!--/version-->)
+bass.js (<!--version-->v14.2.1<!--/version-->)
 =======
 
 A music sequencer library, written in javascript.

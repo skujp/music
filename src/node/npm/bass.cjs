@@ -16,7 +16,7 @@ attach(boombox.bass, {oops, ssup,
                       aftermath, isPlaying
                      });    
 module.exports = boombox.bass;
-const VERSION = "14.2.0";
+const VERSION = "14.2.1";
 const error = {      
     _msg: EMPTY,
     get msg() {
@@ -563,7 +563,7 @@ Misc:<anything> for example, Misc:anything_separated_by_underscore
 Roadmap:OnRepeat to activate roadmap symbols only after the music is repeated
 Classical:Yes to activate classical rule check (default)
 Classical:No to deactivate classical rule check
-Encore:<number> for example, Encore:1 to repeat playing the music 1 more time
+Encore:<number> for example, Encore:1 to repeat playing the music one more time
 
 Please note that, when setting Octave:<number> above, it is to set the BASS
 default system octave. It is not the same as the default octave used in other
@@ -772,6 +772,7 @@ function buildSequencer(sheetMusic = EMPTY) {
     asyncFuncs = [];
     _isPlaying = false;
     transpose = [0,0,0,0];
+    MMM_ENCORE = 25;     
     if (sheetMusic.length > MAX_SHEET_LENGTH) {
         error.msg = `[SHEET MUSIC ERROR] length exceeds limit`;
         return;
