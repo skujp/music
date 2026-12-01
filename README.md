@@ -269,5 +269,3 @@ Extras
 *BASS-lite for android and macos is now available on Github release.*
 
 *B3 Shell is now available on Microsoft Store.*
-
-[![Download from the Microsoft Store](https://get.microsoft.com/images/en-us%20dark.svg)](https://get.microsoft.com/installer/download/9npgf3jj82xp?referrer=appbadge)
