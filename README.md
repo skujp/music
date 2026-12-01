@@ -266,7 +266,7 @@ Or X/Twitter: @bassthemusic101 (The Music 101).
 Extras
 ------
 
-*BASS for android is now available on Github release.*
+*BASS-lite for android and macos is now available on Github release.*
 
 *B3 Shell is now available on Microsoft Store.*
 
