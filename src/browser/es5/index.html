@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exploring BASS : a musical language to learn chords, rythms, and compositions">
   <title>BASS | legacy | learns | to | chord |</title>
+  <script src="bass.es5.js" defer></script>
   <style>.oops-container{position:fixed;top:10px;right:10px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end}.oops{width: fit-content; padding:6px 10px;margin-bottom:3px;border-radius:6px;color:#fff;font-weight:500;opacity:0;transition:opacity .3s ease}.oops-show{opacity:0.9}.oops-success{background-color:#1e7e34}.oops-info{background-color:#0c3658}.oops-warning{background-color:#b17214}.oops-error{background-color:#9c809c}.oops-roadmap{background-color:#000}.oops-title{background-color:#253379}.oops-vide{background-color:#814F68}</style>
   <style>
     * {
@@ -25,7 +27,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     h1 {
       font-size: 28px;
       font-weight: 700;
@@ -40,7 +41,6 @@
       margin: 0 0 18px 0;
     }
 
-    /* Textarea */
     .editor-box {
       width: 100%;
       height: 310px;
@@ -59,7 +59,6 @@
       -webkit-appearance: none;
     }
 
-    /* Button Row (Sử dụng Table layout để tương thích 100% với Safari iPad 3) */
     .btn-row {
       display: table;
       width: 100%;
@@ -98,7 +97,6 @@
       background-color: #13521b;
     }
 
-    /* Piano Keyboard */
     .piano-wrapper {
       position: relative;
       width: 100%;
@@ -113,12 +111,12 @@
     .white-keys {
       width: 100%;
       height: 100%;
-      font-size: 0; /* Xóa khoảng trắng giữa các inline-block */
+      font-size: 0;
     }
 
     .white-key {
       display: inline-block;
-      width: 8.3333%; /* 100% / 12 phím trắng */
+      width: 8.3333%;
       height: 100%;
       border-right: 1px solid #b5b5b5;
       position: relative;
@@ -174,11 +172,11 @@
 </head>
 <body>
 
-  <div class="container">
+  <main class="container">
     <h1>| BASS |</h1>
     <div class="subtitle">is the musical language</div>
 
-    <textarea id="codeArea" class="editor-box" spellcheck="false"></textarea>
+    <textarea id="sheetMusic" class="editor-box" spellcheck="false" placeholder="Use the BASS notation system to compose your music here..."></textarea>
 
     <div class="btn-row">
       <div class="btn-cell">
@@ -196,10 +194,9 @@
       <div class="white-keys" id="whiteKeys"></div>
       <div class="black-keys" id="blackKeys"></div>
     </div>
-  </div>
+  </main>
 
   <script>
-    // Sử dụng JavaScript chuẩn ES5 tương thích hoàn toàn với Safari trên iPad 3 (iOS 9)
     (function() {
       var whiteNotes = [
         { note: 'C4', label: 'C', freq: 261.63 },
@@ -216,7 +213,6 @@
         { note: 'G5', label: 'G', freq: 783.99 }
       ];
 
-      // Vị trí phím đen tính theo % chiều rộng (mỗi phím trắng chiếm 8.3333%)
       var blackNotes = [
         { note: 'C#4', pos: 5.73,  freq: 277.18 },
         { note: 'D#4', pos: 14.06, freq: 311.13 },
@@ -292,10 +288,8 @@
         blackContainer.appendChild(bKey);
       }
     })();
-  </script>
-  <script src="bass.es5.js"></script>
-  <script>
-      document.getElementById('codeArea').value = 
+
+    document.getElementById('sheetMusic').value = 
 `Title:Happy_Birthday
 Tempo:150 Sustain:Yes Encore:5 Classical:No Key:C
 Contributor:folk Cover:Yes 
@@ -316,20 +310,20 @@ Contributor:folk Cover:Yes
       var sequencer = null;
 
       readBtn.addEventListener('click', function() {
-        document.getElementById('codeArea').value = bass.help();
+        document.getElementById('sheetMusic').value = bass.help();
       }, false);
 
       stopBtn.addEventListener('click', function() {
         if (sequencer) {
           bass.stopSequencer(sequencer);
         }
-        if (document.getElementById('codeArea').value.length >= bass.help().length) {
-          document.getElementById('codeArea').value = '';
+        if (document.getElementById('sheetMusic').value.length >= bass.help().length) {
+          document.getElementById('sheetMusic').value = '';
         }
       }, false);
 
       playBtn.addEventListener('click', function() {
-        var sheetContent = document.getElementById('codeArea').value;
+        var sheetContent = document.getElementById('sheetMusic').value;
         sequencer = bass.buildSequencer(sheetContent);        
         if (sequencer) {
             if (!bass.aftermath()) {
