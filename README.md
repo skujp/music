@@ -241,7 +241,9 @@ Compatibility
 
 Works for **ES6-compatible** browsers.
 
-For legacy browsers, use `bass.es5.js`.
+For legacy browsers, use `bass.es5.js`. See demo below:
+
+https://skujp.github.io/music/src/browser/es5/
 
 Development
 -----------
