@@ -14,7 +14,6 @@
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
       background-color: #ffffff;
@@ -23,26 +22,22 @@
       padding: 15px;
       text-align: center;
     }
-
     .container {
       max-width: 760px;
       margin: 0 auto;
     }
-
     h1 {
       font-size: 28px;
       font-weight: 700;
       letter-spacing: 1px;
       margin: 5px 0 8px 0;
     }
-
     .subtitle {
       font-size: 20px;
       font-weight: 700;
       color: #2c2c2c;
       margin: 0 0 18px 0;
     }
-
     .editor-box {
       width: 100%;
       height: 310px;
@@ -60,27 +55,22 @@
       appearance: none;
       -webkit-appearance: none;
     }
-
     .btn-row {
       display: table;
       width: 100%;
       table-layout: fixed;
       margin-bottom: 18px;
     }
-
     .btn-cell {
       display: table-cell;
       padding: 0 6px;
     }
-
     .btn-cell:first-child {
       padding-left: 0;
     }
-
     .btn-cell:last-child {
       padding-right: 0;
     }
-
     .action-btn {
       width: 100%;
       height: 44px;
@@ -94,11 +84,9 @@
       appearance: none;
       -webkit-appearance: none;
     }
-
     .action-btn:active {
       background-color: #13521b;
     }
-
     .piano-wrapper {
       position: relative;
       width: 100%;
@@ -109,13 +97,11 @@
       -webkit-user-select: none;
       user-select: none;
     }
-
     .white-keys {
       width: 100%;
       height: 100%;
       font-size: 0;
     }
-
     .white-key {
       display: inline-block;
       width: 8.3333%;
@@ -126,15 +112,12 @@
       background-color: #ffffff;
       cursor: pointer;
     }
-
     .white-key:last-child {
       border-right: none;
     }
-
     .white-key.active {
       background-color: #e2e2e2;
     }
-
     .key-label {
       position: absolute;
       bottom: 14px;
@@ -145,7 +128,6 @@
       color: #333333;
       text-align: center;
     }
-
     .black-keys {
       position: absolute;
       top: 0;
@@ -154,7 +136,6 @@
       height: 60%;
       pointer-events: none;
     }
-
     .black-key {
       position: absolute;
       top: 0;
@@ -166,7 +147,6 @@
       cursor: pointer;
       z-index: 2;
     }
-
     .black-key.active {
       background-color: #444444;
     }
@@ -200,64 +180,31 @@
 
   <script>
     (function() {
+      var defaultOctave = 4;
+      var PED = 0.3;
+      var TREB_VOL = 0.7;
+
       var whiteNotes = [
-        { note: 'C4', label: 'C', freq: 261.63 },
-        { note: 'D4', label: 'D', freq: 293.66 },
-        { note: 'E4', label: 'E', freq: 329.63 },
-        { note: 'F4', label: 'F', freq: 349.23 },
-        { note: 'G4', label: 'G', freq: 392.00 },
-        { note: 'A4', label: 'A', freq: 440.00 },
-        { note: 'B4', label: 'B', freq: 493.88 },
-        { note: 'C5', label: 'C', freq: 523.25 },
-        { note: 'D5', label: 'D', freq: 587.33 },
-        { note: 'E5', label: 'E', freq: 659.25 },
-        { note: 'F5', label: 'F', freq: 698.46 },
-        { note: 'G5', label: 'G', freq: 783.99 }
+        { note: 'C', octave: defaultOctave     }, { note: 'D', octave: defaultOctave     },
+        { note: 'E', octave: defaultOctave     }, { note: 'F', octave: defaultOctave     },
+        { note: 'G', octave: defaultOctave     }, { note: 'A', octave: defaultOctave     },
+        { note: 'B', octave: defaultOctave     }, { note: 'C', octave: defaultOctave + 1 },
+        { note: 'D', octave: defaultOctave + 1 }, { note: 'E', octave: defaultOctave + 1 },
+        { note: 'F', octave: defaultOctave + 1 }, { note: 'G', octave: defaultOctave + 1 }
       ];
 
       var blackNotes = [
-        { note: 'C#4', pos: 5.73,  freq: 277.18 },
-        { note: 'D#4', pos: 14.06, freq: 311.13 },
-        { note: 'F#4', pos: 30.73, freq: 369.99 },
-        { note: 'G#4', pos: 39.06, freq: 415.30 },
-        { note: 'A#4', pos: 47.40, freq: 466.16 },
-        { note: 'C#5', pos: 64.06, freq: 554.37 },
-        { note: 'D#5', pos: 72.40, freq: 622.25 },
-        { note: 'F#5', pos: 89.06, freq: 739.99 }
+        { note: 'C#', pos: 5.73 , octave: defaultOctave     }, { note: 'D#', pos: 14.06, octave: defaultOctave     },
+        { note: 'F#', pos: 30.73, octave: defaultOctave     }, { note: 'G#', pos: 39.06, octave: defaultOctave     },
+        { note: 'A#', pos: 47.40, octave: defaultOctave     }, { note: 'C#', pos: 64.06, octave: defaultOctave + 1 },
+        { note: 'D#', pos: 72.40, octave: defaultOctave + 1 }, { note: 'F#', pos: 89.06, octave: defaultOctave + 1 }
       ];
 
-      var AudioContext = window.AudioContext || window.webkitAudioContext;
-      var audioCtx = null;
-
-      function playTone(freq) {
-        if (!AudioContext) return;
-        if (!audioCtx) {
-          audioCtx = new AudioContext();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = 'triangle'; // Âm thanh trầm ấm giống tiếng Bass
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc.start(0);
-        osc.stop(audioCtx.currentTime + 0.6);
-      }
-
-      function bindKeyEvents(el, freq) {
+      function bindKeyEvents(el, note, octave) {
         var trigger = function(e) {
           e.preventDefault();
           el.className += ' active';
-          playTone(freq);
+          bass.playNote(note, octave, PED, TREB_VOL);
           setTimeout(function() {
             el.className = el.className.replace(' active', '');
           }, 180);
@@ -270,13 +217,11 @@
       for (var i = 0; i < whiteNotes.length; i++) {
         var wKey = document.createElement('div');
         wKey.className = 'white-key';
-        
         var label = document.createElement('span');
         label.className = 'key-label';
-        label.innerHTML = whiteNotes[i].label;
-        
+        label.innerHTML = whiteNotes[i].note;
         wKey.appendChild(label);
-        bindKeyEvents(wKey, whiteNotes[i].freq);
+        bindKeyEvents(wKey, whiteNotes[i].note, whiteNotes[i].octave);
         whiteContainer.appendChild(wKey);
       }
 
@@ -285,8 +230,7 @@
         var bKey = document.createElement('div');
         bKey.className = 'black-key';
         bKey.style.left = blackNotes[j].pos + '%';
-        
-        bindKeyEvents(bKey, blackNotes[j].freq);
+        bindKeyEvents(bKey, blackNotes[j].note, blackNotes[j].octave);
         blackContainer.appendChild(bKey);
       }
     })();
