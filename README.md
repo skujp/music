@@ -268,10 +268,12 @@ Or X/Twitter: @bassthemusic101 (The Music 101).
 Extras
 ------
 
-*BASS-lite for android and macos is now available on Github release.*
+*| BASS-lite for android and macos is now available on Github release.*
 
-*B3 Shell is now available on Microsoft Store.*
+*|| B3 Shell is now available on Microsoft Store.*
 
-*BASS-browser-addon is now available on Github release (installed via developer mode).*
+*||| BASS-browser-addon is now available on Github release (installed via developer mode).*
 
-*bass.js browser shell emulator is now available (AI experimental). Visit: https://skujp.github.io/music/src/apps/emulator/*
+*|||| bass.js browser shell emulator is now available (AI experimental). See demo below...*
+
+*||||| https://skujp.github.io/music/src/apps/emulator/*
