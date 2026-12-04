@@ -271,3 +271,5 @@ Extras
 *BASS-lite for android and macos is now available on Github release.*
 
 *B3 Shell is now available on Microsoft Store.*
+
+*BASS-browser-addon is now available on Github release (installed via developer mode)*
