@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>bass.js Shell Emulator</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 20px;
+      height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #terminal {
+      flex-grow: 1;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .line {
+      margin-bottom: 4px;
+    }
+
+    .error {
+      color: #f48771;
+    }
+
+    .info {
+      color: #569cd6;
+    }
+
+    .input-line {
+      display: flex;
+      align-items: center;
+    }
+
+    .prompt {
+      color: #4ec9b0;
+      margin-right: 8px;
+      user-select: none;
+    }
+
+    #cmd-input {
+      background: transparent;
+      border: none;
+      color: #d4d4d4;
+      font-family: inherit;
+      font-size: inherit;
+      flex-grow: 1;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="terminal">
+    <div class="line info">bass.js Shell Ready. Type a sheetmusic and press Enter. Press Ctrl+C to stop.</div>
+    <div class="input-line" id="input-container">
+      <span class="prompt">bass&gt;</span>
+      <input type="text" id="cmd-input" autofocus autocomplete="off" spellcheck="false" />
+    </div>
+  </div>
+
+  <!-- Load your library -->
+  <script src="/bass.js"></script>
+
+  <script>
+    const terminal = document.getElementById('terminal');
+    const inputContainer = document.getElementById('input-container');
+    const cmdInput = document.getElementById('cmd-input');
+
+    let currentSequencer = null;
+    let isPlaying = false;
+    let history = [];
+    let historyIndex = -1;
+
+    // Keep focus on the input whenever clicking anywhere in the terminal
+    document.body.addEventListener('click', () => cmdInput.focus());
+
+    // Helper to print lines above the active prompt
+    function printLine(text, className = '') {
+      const div = document.createElement('div');
+      div.className = `line ${className}`;
+      div.textContent = text;
+      terminal.insertBefore(div, inputContainer);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    // Helper to restore the prompt
+    function showPrompt() {
+      inputContainer.style.display = 'flex';
+      cmdInput.value = '';
+      cmdInput.focus();
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    // Stop playback function
+    function stopPlayback() {
+      if (!isPlaying) return;
+
+      // Call your library's stop method here (adjust method name if needed)
+      if (currentSequencer && typeof currentSequencer.stop === 'function') {
+        currentSequencer.stop();
+      } else if (typeof bass !== 'undefined' && typeof bass.stopSequencer === 'function') {
+        bass.stopSequencer(currentSequencer);
+      }
+
+      isPlaying = false;
+      currentSequencer = null;
+      printLine('^C', 'info');
+      showPrompt();
+    }
+
+    // Global key listener for Ctrl+C
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key.toLowerCase() === 'c') {
+        // Only intercept if user isn't copying highlighted text
+        if (window.getSelection().toString() === '') {
+          e.preventDefault();
+          if (isPlaying) {
+            stopPlayback();
+          } else {
+            printLine(`bass> ${cmdInput.value}^C`);
+            showPrompt();
+          }
+        }
+      }
+    });
+
+    // Input key listener for Enter and Up/Down command history
+    cmdInput.addEventListener('keydown', async (e) => {
+      if (e.key === 'Enter') {
+        const line = cmdInput.value.trim();
+        printLine(`bass> ${line}`);
+
+        if (line !== '') {
+          history.push(line);
+          historyIndex = history.length;
+        }
+
+        // Hide prompt while processing/playing
+        inputContainer.style.display = 'none';
+
+        if (line === 'clear') {
+          document.querySelectorAll('.line').forEach(el => el.remove());
+          showPrompt();
+          return;
+        }
+
+        if (line === '') {
+          showPrompt();
+          return;
+        }
+
+        try {
+          // Process line with bass.js
+          const s = bass.buildSequencer(line);
+
+          if (s) {
+            currentSequencer = s;
+            isPlaying = true;
+            printLine('Playing... (Press Ctrl+C to stop)', 'info');
+
+            // Await playback in case playSequencer returns a Promise
+            await bass.playSequencer(s);
+
+            // If it finished naturally without Ctrl+C
+            if (isPlaying) {
+              isPlaying = false;
+              currentSequencer = null;
+              showPrompt();
+            }
+          } else {
+            printLine(bass.getErrorMsg(), 'error');
+            showPrompt();
+          }
+        } catch (err) {
+          printLine(`Error: ${err.message || err}`, 'error');
+          isPlaying = false;
+          showPrompt();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (historyIndex > 0) {
+          historyIndex--;
+          cmdInput.value = history[historyIndex];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (historyIndex < history.length - 1) {
+          historyIndex++;
+          cmdInput.value = history[historyIndex];
+        } else {
+          historyIndex = history.length;
+          cmdInput.value = '';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
