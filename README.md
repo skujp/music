@@ -37,9 +37,9 @@ npm install node-web-audio-api
 Then connect them, build a sequencer, and playback...
 
 ```javascript
-const bass = require('bass-sequencer'); // for ESM, use: const { default: bass } = await import('bass-sequencer');
+const bass = require('bass-sequencer'); // for ESM, use const { default: bass } = await import('bass-sequencer');
 const { AudioContext } = require('node-web-audio-api');
-bass.ssup(AudioContext); // for Linux with ALSA driver, use: bass.ssup(AudioContext, true)
+bass.ssup(AudioContext).catch((e)=>{console.error(e)}); // for Linux with ALSA driver, use: bass.ssup(AudioContext, true)
 var s = bass.buildSequencer('3/4 | D E F ||');
 bass.playSequencer(s).catch((e) => {bass.stopSequencer()});
 ```
