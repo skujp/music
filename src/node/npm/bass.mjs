@@ -16,7 +16,7 @@ attach(boombox.bass, {oops, ssup,
                       aftermath, isPlaying
                      });    
 export default boombox.bass;
-const VERSION = "14.2.1";
+const VERSION = "14.2.2";
 const error = {      
     _msg: EMPTY,
     get msg() {

@@ -1,4 +1,4 @@
-bass.js (<!--version-->v14.2.1<!--/version-->)
+bass.js (<!--version-->v14.2.2<!--/version-->)
 =======
 
 A music sequencer library, written in javascript.
@@ -15,95 +15,54 @@ Installation (choose one)
 
 **1. Browser (Full)**
 
-Download the latest minified ```bass.js``` from Github and include in your html...
+Download the latest minified ```bass.js``` from CDN, build a sequencer and playback...
 
 ```html
-<script src="bass.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/skujp/music@14.2.2/bass.js"></script>
+<script>
+    var s = bass.buildSequencer('3/4 | A B C ||');
+    bass.playSequencer(s).catch((e) => {bass.stopSequencer()});
+</script>
 ```
 
-**2. NPM (Minimal)**
+**2. NPM (Minimal) (Attach Audio Seperately)**
 
-*See Notes below for an experimental playSequencer()*
-
-Install...
+Install `bass-sequencer` and `node-web-audio-api`...
 
 ```shell
-npm install bass-sequencer 
+npm install bass-sequencer
+npm install node-web-audio-api
 ```
 
-Then use either...
+Then connect them, build a sequencer, and playback...
 
-*CommonJS*
 ```javascript
-const bass = require('bass-sequencer');
-```
-
-*ESM*
-```javascript
-const { default: bass } = await import('bass-sequencer');
+const bass = require('bass-sequencer'); // for ESM: use const { default: bass } = await import('bass-sequencer');
+const { AudioContext } = require('node-web-audio-api');
+bass.ssup(AudioContext); // for Linux with ALSA driver, use: bass.ssup(AudioContext, true)
+var s = bass.buildSequencer('3/4 | D E F ||');
+bass.playSequencer(s).catch((e) => {bass.stopSequencer()});
 ```
 
 **3. The B3 Bass Boombox Shell (Full)**
 
-Download and extract the latest B3 shell release from GitHub, then run...
+For Windows 10/11:
+[![Download from the Microsoft Store](https://get.microsoft.com/images/en-us%20dark.svg)](https://get.microsoft.com/installer/download/9npgf3jj82xp?referrer=appbadge)
 
-*Windows*
+For MacOS, Linux, or others:
+Download zip file from Github release, extract, and run `b3` command from command line interface
+https://github.com/skujp/music/releases/
 
-```shell
-.\b3.exe  
-```
+Advanced
+--------
 
-*macOS*
-
-```shell
-./b3
-```
-
-*Linux*
-
-```shell
-./b3
-```
-
-Usage
------
-
-You can now access ```bass``` from the console (*except shell option*).
-
-To generate a sequencer...
-
-```javascript
-var sequencer = bass.buildSequencer(sheetMusic);
-/*
-	Returns a sequencer object which is ready for playback
-
-	sheetMusic
-		a string containing common musical notations 
-		for example, '| F7 A Cmaj7 F ||'
-*/
-```
-
-If the returned sequencer is `undefined`, check for errors...
+For debugging if `buildSequencer` returns `undefined`...
 
 ```javascript
 bass.getErrorMsg();
 ```
 
-You can playback the sequencer instantly using...
-
-```javascript
-bass.playSequencer(sequencer);
-
-/* 
-   Chords or notes will be played in the BASS system 
-
-   If the sequencer is undefined, bass will play its default sequencer
-
-   If sheet music has an end, returns undefined promise, otherwises it plays in a loop
-*/
-```
-
-To stop playing the sequencer...
+To stop playing the sequencer at any time...
 
 ```javascript
 bass.stopSequencer();
@@ -113,15 +72,6 @@ To see the full manual...
 
 ```javascript
 console.log('',bass.help());
-```
-
-Advanced 
---------
-
-To rename the library (*browser-only*)...
-
-```javascript
-var the_bass = bass.rename();
 ```
 
 To play a chord...
@@ -188,58 +138,10 @@ bass.playNote(noteName, octave, duration, volume);
 */
 ```
 
-Notes
------
-
-For *option 2* customized playback support,
-
-Install `node-web-audio-api`...
-
-```shell
-npm install node-web-audio-api
-```
-
-Initialize `AudioContext`...
-
-```javascript
-const { AudioContext } = require('node-web-audio-api');
-
-/*
-	Imports AudioContext object
-*/
-```
-
-Connect to ```bass```...
-
-```javascript
-bass.ssup(AudioContext);
-
-/*	
-	bass.js:
-	
-		Returns a Promise for a custom audio object connected to bass
-		
-		Resolves with undefined on success
-		
-		Rejects with an error on failure
-
-	bass.es5.js:
-
-		Returns undefined on success
-
-		Raise exception on failure
-
-	Both:
-	
-		On failure, use bass.ssup(AudioContext, true)
-*/
-
-```
-
 Compatibility
 -------------
 
-Works for **ES6-compatible** browsers.
+Works for all **ES6-compatible** browsers.
 
 For legacy browsers, use `bass.es5.js`. See demo below...
 
@@ -272,8 +174,8 @@ Extras
 
 *|| B3 Shell is now available on Microsoft Store.*
 
-*||| BASS-browser-addon is now available on Github release (installed via developer mode).*
+*||| BASS-browser-addon is now available on Github release (developer mode), and Microsoft Edge Add-ons*
 
 *|||| bass.js browser shell emulator is now available (AI experimental). See demo below...*
 
-*||||| https://skujp.github.io/music/src/apps/emulator/*
+*https://skujp.github.io/music/src/apps/emulator/*
