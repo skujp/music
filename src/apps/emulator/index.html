@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="bass.js shell on browser (AI experimental)">
+  <meta http-equiv="Cache-Control" content="must-revalidate, max-age=43200">
   <link rel="icon" href="/music/favicon.ico">
-  <title>bass.js Shell Emulator</title>
+  <title>bass.js browser shell emulator</title>
   <style>
     body {
       background-color: #1e1e1e;
@@ -59,14 +62,15 @@
   </style>
 </head>
 <body>
-
+<main>
   <div id="terminal">
     <div class="line info">bass.js Shell Ready. Type a sheetmusic and press Enter. Press Ctrl+C to stop.</div>
     <div class="input-line" id="input-container">
       <span class="prompt">bass&gt;</span>
-      <input type="text" id="cmd-input" autofocus autocomplete="off" spellcheck="false" />
+      <input type="text" id="cmd-input" aria-label="browser cmd emulator" autofocus autocomplete="off" spellcheck="false" />
     </div>
   </div>
+</main>
 
   <!-- Load your library -->
   <script src="https://cdn.jsdelivr.net/gh/skujp/music@14.2.2/bass.js"></script>
