@@ -160,15 +160,8 @@ Package: option 3 or *.tgz* Github release
 
 Test 'em all!
 
-Contact
--------
-
-Feel free to email me at: (listed in manual section V, demo website).
-
-Or X/Twitter: @bassthemusic101 (The Music 101).
-
-Extras
-------
+Bonus
+-----
 
 *| BASS-lite for android and macos is now available on Github release.*
 
@@ -176,6 +169,13 @@ Extras
 
 *||| BASS-browser-addon is now available on Github release (developer mode), and Microsoft Edge Add-ons*
 
-*|||| bass.js browser shell emulator is now available (AI experimental). See demo below...*
+*|||| bass.js browser emulator is now available (AI experimental). See demo below...*
 
 *https://skujp.github.io/music/src/apps/emulator/*
+
+Contact
+-------
+
+Feel free to email me at: (listed in manual section V, demo website).
+
+Or X/Twitter: @bassthemusic101 (The Music 101).
