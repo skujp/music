@@ -15,14 +15,14 @@ Installation (choose one)
 
 **1. Browser (Full)**
 
-Download the latest minified ```bass.js``` from CDN, build a sequencer and playback...
+Download the latest minified ```bass.js``` from CDN, build a sequencer and playback via button click...
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/skujp/music@14.2.2/bass.js"></script>
-<script>
-    var s = bass.buildSequencer('3/4 | A B C ||');
-    bass.playSequencer(s).catch((e) => {bass.stopSequencer()});
-</script>
+<script> var s = bass.buildSequencer('3/4 | A B C ||'); </script>
+<button type="button" 
+		onclick="this.style.display='none';
+				 bass.playSequencer(s).catch(function(e) {bass.stopSequencer()})">Play</button>
 ```
 
 **2. NPM (Minimal) (Attach Audio Seperately)**
