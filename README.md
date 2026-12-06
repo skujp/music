@@ -25,7 +25,7 @@ Download the latest minified ```bass.js``` from CDN, build a sequencer and playb
 				 bass.playSequencer(s).catch(function(e) {bass.stopSequencer()})">Play</button>
 ```
 
-**2. NPM (Minimal) (Attach Audio Seperately)**
+**2. NPM (Minimal) (Attach Audio Separately)**
 
 Install `bass-sequencer` and `node-web-audio-api`...
 
