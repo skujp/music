@@ -30,11 +30,6 @@
     "contributor": "Contributor 6"
   },
   {
-    "title": "Song 7",
-    "content": "| B Bsus B7 Bm ||",
-    "contributor": "Contributor 7"
-  },
-  {
     "title": "Let It Be",
     "contributor": "srock",
     "content": "Title:Let_It_Be\nContributor:srock\nTempo:70\nSustain:Yes\nCover:Yes\nKey:Am\n\n | C C  G G | Am Am F F  |\n   C C  G G |  F Em C /  |\n   C C  G G | Am Am F F  | \n   C C  G G |  F Em C / :|\n\n  Am Am F F | G  G  C C  |\n   C C  G G | F  Em C /  |\n\n   C C  G G | Am Am F F  |\n   C C  G G |  F Em C /  ||\n\n   ",
@@ -123,5 +118,11 @@
     "contributor": "ehop",
     "url": "https://youtube.com/shorts/9Im_ht96-Xs?feature=share",
     "content": "Title:Give_It_To_Me\n\nTempo:112 Sustain:Yes Cover:Yes Contributor:ehop Key:AbHm\n\n8/16 | (40x) ab/ab / eb/eb ab/ab a/a eb/eb ab/ab / :||"
+  },
+  {
+    "title": "House Of The Rising Sun",
+    "contributor": "fbrock",
+    "url": "https://youtube.com/shorts/9IP_je_ZE0M?feature=share",
+    "content": "Title:House_Of_The_Rising_Sun\nCover:Yes Sustain:Yes Tempo:70 Key:Am Contributor:fbrock  \n \n  |  (A) Am /   C  /  |\n         D  /   F  /   (B)         \n ||:     Am /   E  /   (C) \n   \n:||: (3x)    (A*1)    |\n         Am /   C  /  |\n         E  /   E  /  | \n\n             (A*1)    | \n             (B*1)    |\n         Am /  Am  /  :|| "
   }
 ]
